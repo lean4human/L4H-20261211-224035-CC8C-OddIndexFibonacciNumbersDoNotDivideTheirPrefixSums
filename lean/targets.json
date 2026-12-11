@@ -24,6 +24,30 @@
           "value": "该猜想要确定从五开始的奇数下标处是否可能出现自求和的斐波那契数。原文排除了奇素数幂下标，含两个或更多不同素因子的奇数下标仍待解决。"
         }
       },
+      "review": {
+        "boundary_cases": "The sum starts at index one and includes its final term. Length two is admitted by the definition, and index five is the first eligible index in the conjecture.",
+        "correspondence": {
+          "conclusion": "The Fibonacci value at each admissible index lies outside the set. Its positive value is both the divisor and the prefix length in the corresponding divisibility test.",
+          "correspondence": "The natural-number Fibonacci function, inclusive finite interval and divisibility predicate implement the definitions. A universal statement with two hypotheses gives exactly the negative membership condition of the conjecture.",
+          "definitions": "The Fibonacci sequence follows the initial values and recurrence on page one. The display at the start of Question One dot Twenty-One defines the set of lengths at least two using the sum from the first term through the last term.",
+          "hypotheses": "The index must be at least five and odd. The definition of the set requires a prospective length of at least two.",
+          "reviewer": "site-review-Z5f68h-RMEAqeuY00JlWzw0nB0S0MecQa7Ut83klZHY",
+          "scope": "The target includes all eligible odd indices, including those with two or more distinct prime factors. The preceding theorem settles odd prime powers and the computation checks a bounded range.",
+          "source_statement": "Conjecture One dot Twenty-Eight in the introduction on page six of the first preprint version excludes the Fibonacci value at every odd index at least five from the set of integral prefix lengths."
+        },
+        "dependencies": "The target depends on Mathlib for natural Fibonacci numbers, inclusive finite intervals, finite sums, order, oddness and divisibility. It uses a local definition of the set.",
+        "domains": "Fibonacci indices are nonnegative. The conjecture’s integer index and the set’s integer lengths have positive lower bounds, so natural-number domains preserve the source ranges.",
+        "evidence": {
+          "audit_sha256": "bdebe99294d1161edea3dca28778d9b2fa255d27d64f9549433768a12dd2a786",
+          "owner_pull_request": 1,
+          "proposal_sha256": "280592e55a1eeb22781f0365a39188e3841eabfd5eb97053c22bb27df6ce2e2d"
+        },
+        "nonvacuity": "Index five meets the two hypotheses, and its Fibonacci value is a valid candidate prefix length. The previous odd index has value two, which belongs to the set.",
+        "preparer": "site-publication-686246c72b8e20342b980f2fe7c920c84177d376",
+        "reviewer": "site-review-Z5f68h-RMEAqeuY00JlWzw0nB0S0MecQa7Ut83klZHY",
+        "source_sha256": "bfc4dda5f64eb6f33eae27684508a24dbea8f08e363f56e290ef90de3c58a595",
+        "target_digest": "d8bc56790d2a7a54105cc1ed78c8d71e3712004915378e8988685820f428eaf4"
+      },
       "source": {
         "authors": [
           "Sagar Mandal",
@@ -35,7 +59,7 @@
         "revision": "686246c72b8e20342b980f2fe7c920c84177d376",
         "sha256": "bfc4dda5f64eb6f33eae27684508a24dbea8f08e363f56e290ef90de3c58a595"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d8bc56790d2a7a54105cc1ed78c8d71e3712004915378e8988685820f428eaf4"
     }
   }

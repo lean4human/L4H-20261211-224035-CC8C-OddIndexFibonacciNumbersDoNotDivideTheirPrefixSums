@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The initial values include zero at index zero and one at index one. The first summand in the prefix uses index one.",
+      "clause": "fibonacci-sequence",
+      "conclusion": "The prefix sum and its proposed divisor refer to the same Fibonacci sequence fixed on page one of the preprint.",
+      "definitions": "Mathlib defines the Fibonacci function with zero at index zero, one at index one, and the sum of adjacent terms at the next index.",
+      "dependencies": "The target takes the Fibonacci function from Mathlib. The recurrence is represented by that definition.",
+      "hypotheses": "The sequence is fixed by the initial values and recurrence on nonnegative indices. These are part of the definition used throughout.",
+      "nonvacuity": "The recurrence with both specified initial values determines the term at every natural-number index.",
+      "quantifiers": "The recurrence applies to every index at least zero, exactly the domain of the natural-number Fibonacci function.",
+      "scope_and_credit": "Page one gives the sequence convention used by Sagar Mandal and Mohan in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one is excluded even though its mean is an integer. The first allowed length is two and both initial ones occur in its prefix.",
+      "clause": "set-of-integral-prefix-lengths",
+      "conclusion": "A length belongs to the set exactly when it is at least two and the sum of its first Fibonacci terms is a multiple of that length.",
+      "definitions": "The inclusive interval from one through the length gives exactly the summation range in the definition in Question One dot Twenty-One.",
+      "dependencies": "Mathlib supplies the inclusive finite interval and divisibility on natural numbers, which agrees with integer divisibility here because the values are nonnegative.",
+      "hypotheses": "The lower bound and divisibility must both hold for membership. The length itself is the divisor of the prefix sum.",
+      "nonvacuity": "Length two belongs to the set because the first two Fibonacci terms sum to two, which is divisible by two.",
+      "quantifiers": "Membership is tested for every possible length at least two. Each qualifying integer length is represented by the corresponding natural number.",
+      "scope_and_credit": "The opening definition of Question One dot Twenty-One on page five fixes the set later used in the authors’ conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index five is the first allowed index. The preceding odd index, three, is outside the bound and has Fibonacci value two in the set.",
+      "clause": "odd-index-range",
+      "conclusion": "Every index satisfying both hypotheses is subject to the same exclusion of its Fibonacci value from the set of integral prefix lengths.",
+      "definitions": "The argument of the Fibonacci function is the index, and the oddness predicate applies to this index.",
+      "dependencies": "Lean’s natural-number order and Mathlib’s oddness predicate express the two conditions on the index in the preprint.",
+      "hypotheses": "The two hypotheses are the inclusive lower bound of five and oddness of the index, both of which are explicit in the target.",
+      "nonvacuity": "Indices five and nine both satisfy the hypotheses. The value at index nine is even, which confirms the significance of applying parity to the index.",
+      "quantifiers": "The assertion is universal over indices. Passing from integers at least five to natural numbers preserves every admissible index.",
+      "scope_and_credit": "The quantifier follows Conjecture One dot Twenty-Eight, including odd indices with several distinct prime divisors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index five the value five is already above the cutoff, so the membership test concerns divisibility of the sum through the fifth term.",
+      "clause": "nonmembership",
+      "conclusion": "The conclusion is negative membership. For an admissible index it says that its Fibonacci value fails to divide the corresponding prefix sum.",
+      "definitions": "The index selects a Fibonacci value. In the membership test that value serves as the length of the prefix and as the divisor.",
+      "dependencies": "The conclusion uses the preceding local set definition and the Mathlib Fibonacci function. The source congruence condition is supporting background.",
+      "hypotheses": "An index at least five gives a Fibonacci value at least five by the recurrence, so the lower cutoff in the set is satisfied.",
+      "nonvacuity": "The candidate Fibonacci values reach the permitted range of prefix lengths, so the exclusion has divisibility content.",
+      "quantifiers": "The exclusion applies pointwise to every admissible index under the universal quantifier in the target.",
+      "scope_and_credit": "Mandal and Mohan state the exclusion as their own conjecture. They credit Flynn-Connolly for the definition of self-summability.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "280592e55a1eeb22781f0365a39188e3841eabfd5eb97053c22bb27df6ce2e2d",
+  "repository": "lean4human/L4H-20261211-224035-CC8C-OddIndexFibonacciNumbersDoNotDivideTheirPrefixSums",
+  "reviewer_operation": "site-review-Z5f68h-RMEAqeuY00JlWzw0nB0S0MecQa7Ut83klZHY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript reproduces the full range and negative membership of Conjecture One dot Twenty-Eight on page six. Its assumptions record the recurrence from page one and the set definition at the start of Question One dot Twenty-One on page five. The Lean proposition uses that recurrence through the natural-number Fibonacci function, imposes both clauses of the set definition, and quantifies over every odd index from five onward. The shift to natural numbers preserves all eligible source values. The theorem immediately preceding the conjecture and the reported computation give partial evidence for the published question.",
+  "source_digest": "bfc4dda5f64eb6f33eae27684508a24dbea8f08e363f56e290ef90de3c58a595",
+  "target_id": "proposition"
+}
