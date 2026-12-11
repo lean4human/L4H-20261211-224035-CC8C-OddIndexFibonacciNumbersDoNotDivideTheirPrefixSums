@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(F_i)_{i\\geq 0}$ be the Fibonacci sequence with $F_0=0$, $F_1=1$, and $F_{i+2}=F_{i+1}+F_i$ for every integer $i\\geq 0$.",
+      "id": "fibonacci-sequence",
+      "lean_fragment": "Nat.fib",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A=\\left\\{n\\in\\mathbb{Z}:n\\geq 2,\\ n\\mid\\sum_{i=1}^{n} F_i\\right\\}.$$",
+      "id": "set-of-integral-prefix-lengths",
+      "lean_fragment": "let A : Set ℕ := {n | 2 ≤ n ∧ n ∣ (Finset.Icc 1 n).sum Nat.fib}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every odd integer $m\\geq 5$",
+      "id": "odd-index-range",
+      "lean_fragment": "∀ m : ℕ, 5 ≤ m → Odd m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the Fibonacci number $F_m$ does not belong to $A$.",
+      "id": "nonmembership",
+      "lean_fragment": "Nat.fib m ∉ A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-686246c72b8e20342b980f2fe7c920c84177d376",
+  "reading": {
+    "en": {
+      "contribution": "The preprint excludes odd prime-power indices and reports a finite search based on necessary congruence conditions. The conjecture asks for the exclusion at every odd index from five onward, including indices with several distinct prime factors.",
+      "credit": "Sagar Mandal and Mohan posed the conjecture in the first version of their preprint, in the introduction on page six. They credit O. Flynn-Connolly for the definition of self-summability.",
+      "motivation": "Some initial segments of the Fibonacci sequence have an integer arithmetic mean. Mandal and Mohan ask whether a Fibonacci number at an odd index of at least five can occur as one of those lengths.",
+      "statement": "For every odd integer $m\\geq 5$, the Fibonacci number $F_m$ does not belong to $A$.",
+      "title": "Mandal and Mohan’s conjecture on odd-indexed self-summable Fibonacci numbers"
+    },
+    "zh": {
+      "contribution": "原文排除了奇素数幂下标，并记录了依据必要同余条件所做的有限搜索。猜想要排除从五开始的所有奇数下标，包括有多个不同素因子的下标。",
+      "credit": "Sagar Mandal 与 Mohan 在论文第一版引言第六页提出这条猜想，并将自求和性的定义归功于 O. Flynn-Connolly。",
+      "motivation": "斐波那契数列有些前缀的算术平均值是整数。Mandal 与 Mohan 提问，从第五项起，奇数下标处的斐波那契数是否可能等于这样的前缀长度。",
+      "statement": "对每个满足 $m\\geq 5$ 的奇数 $m$，斐波那契数 $F_m$ 都不属于 $A$。",
+      "title": "Mandal 与 Mohan 关于奇数下标自求和斐波那契数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224035-CC8C-OddIndexFibonacciNumbersDoNotDivideTheirPrefixSums",
+  "review_scope": {
+    "boundary_cases": "The sum starts at index one and includes its final term. Length two is admitted by the definition, and index five is the first eligible index in the conjecture.",
+    "correspondence": {
+      "conclusion": "The Fibonacci value at each admissible index lies outside the set. Its positive value is both the divisor and the prefix length in the corresponding divisibility test.",
+      "correspondence": "The natural-number Fibonacci function, inclusive finite interval and divisibility predicate implement the definitions. A universal statement with two hypotheses gives exactly the negative membership condition of the conjecture.",
+      "definitions": "The Fibonacci sequence follows the initial values and recurrence on page one. The display at the start of Question One dot Twenty-One defines the set of lengths at least two using the sum from the first term through the last term.",
+      "hypotheses": "The index must be at least five and odd. The definition of the set requires a prospective length of at least two.",
+      "reviewer": "site-review-Z5f68h-RMEAqeuY00JlWzw0nB0S0MecQa7Ut83klZHY",
+      "scope": "The target includes all eligible odd indices, including those with two or more distinct prime factors. The preceding theorem settles odd prime powers and the computation checks a bounded range.",
+      "source_statement": "Conjecture One dot Twenty-Eight in the introduction on page six of the first preprint version excludes the Fibonacci value at every odd index at least five from the set of integral prefix lengths."
+    },
+    "dependencies": "The target depends on Mathlib for natural Fibonacci numbers, inclusive finite intervals, finite sums, order, oddness and divisibility. It uses a local definition of the set.",
+    "domains": "Fibonacci indices are nonnegative. The conjecture’s integer index and the set’s integer lengths have positive lower bounds, so natural-number domains preserve the source ranges.",
+    "nonvacuity": "Index five meets the two hypotheses, and its Fibonacci value is a valid candidate prefix length. The previous odd index has value two, which belongs to the set.",
+    "preparer": "site-publication-686246c72b8e20342b980f2fe7c920c84177d376",
+    "reviewer": "site-review-Z5f68h-RMEAqeuY00JlWzw0nB0S0MecQa7Ut83klZHY",
+    "source_sha256": "bfc4dda5f64eb6f33eae27684508a24dbea8f08e363f56e290ef90de3c58a595",
+    "target_digest": "d8bc56790d2a7a54105cc1ed78c8d71e3712004915378e8988685820f428eaf4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sagar Mandal",
+      "Mohan"
+    ],
+    "locator": "Introduction, page six, Conjecture One dot Twenty-Eight.",
+    "path": "README.md",
+    "prior_credit": "Sagar Mandal and Mohan posed this conjecture. In Definition One dot Twenty-Five they credit O. Flynn-Connolly for the definition of self-summability.",
+    "revision": "686246c72b8e20342b980f2fe7c920c84177d376",
+    "sha256": "bfc4dda5f64eb6f33eae27684508a24dbea8f08e363f56e290ef90de3c58a595"
+  },
+  "source_digest": "bfc4dda5f64eb6f33eae27684508a24dbea8f08e363f56e290ef90de3c58a595",
+  "sources": {
+    "README.md": {
+      "sha256": "bfc4dda5f64eb6f33eae27684508a24dbea8f08e363f56e290ef90de3c58a595"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let A : Set ℕ := {n | 2 ≤ n ∧ n ∣ (Finset.Icc 1 n).sum Nat.fib}\n  ∀ m : ℕ, 5 ≤ m → Odd m → Nat.fib m ∉ A\n",
+    "state": "preparing",
+    "target_digest": "d8bc56790d2a7a54105cc1ed78c8d71e3712004915378e8988685820f428eaf4"
+  },
+  "target_id": "proposition"
+}
