@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224035-CC8C-OddIndexFibonacciNumbersDoNotDivideTheirPrefixSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every odd integer $m\\geq 5$, the Fibonacci number $F_m$ does not belong to $A$.",
+          "title": "Mandal and Mohan’s conjecture on odd-indexed self-summable Fibonacci numbers",
+          "value": "The conjecture asks whether self-summability can occur at an odd Fibonacci index from five onward. The prime-power case proved in the paper leaves odd indices with two or more distinct prime factors unresolved."
+        },
+        "zh": {
+          "statement": "对每个满足 $m\\geq 5$ 的奇数 $m$，斐波那契数 $F_m$ 都不属于 $A$。",
+          "title": "Mandal 与 Mohan 关于奇数下标自求和斐波那契数的猜想",
+          "value": "该猜想要确定从五开始的奇数下标处是否可能出现自求和的斐波那契数。原文排除了奇素数幂下标，含两个或更多不同素因子的奇数下标仍待解决。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sagar Mandal",
+          "Mohan"
+        ],
+        "locator": "Introduction, page six, Conjecture One dot Twenty-Eight.",
+        "path": "README.md",
+        "prior_credit": "Sagar Mandal and Mohan posed this conjecture. In Definition One dot Twenty-Five they credit O. Flynn-Connolly for the definition of self-summability.",
+        "revision": "686246c72b8e20342b980f2fe7c920c84177d376",
+        "sha256": "bfc4dda5f64eb6f33eae27684508a24dbea8f08e363f56e290ef90de3c58a595"
+      },
+      "state": "preparing",
+      "target_digest": "d8bc56790d2a7a54105cc1ed78c8d71e3712004915378e8988685820f428eaf4"
+    }
+  }
 }
